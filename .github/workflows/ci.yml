@@ -18,15 +18,26 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - name: Compile C programs
+      - name: Compile C programs and run linked-list merge test
         run: |
           mkdir -p build
           gcc -Wall -O2 operating-systems/pthread-semaphore-league/league_stats_pthreads.c -pthread -o build/league_stats
           gcc -Wall -O2 computer-networks/shannon-capacity-tcp/server.c -lm -o build/shannon_server
           gcc -Wall -O2 computer-networks/shannon-capacity-tcp/client.c -o build/shannon_client
+          gcc -Wall -Wextra -O2 data-structures/alternating-linked-list-merge/test_merge.c -o build/test_merge
+          ./build/test_merge
           gcc -Wall -O2 data-structures/binary-search-tree/bst.c -o build/bst
           gcc -Wall -O2 data-structures/binary-search-tree/phonebook_bst.c -o build/phonebook_bst
           gcc -Wall -O2 data-structures/doubly-linked-queue/queue_max.c -o build/queue_max
+      - name: Build and test Flex/Bison MPL parser
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq flex bison
+          cd compilers/mpl-lexer-parser
+          bison -d -y mpl.y
+          flex mpl.l
+          gcc -O2 lex.yy.c y.tab.c -o ../../build/mpl
+          tr -d '\r' < myprog.mpl | ../../build/mpl | grep -qx "Program OK"
       - name: Compile Java source
         run: |
           mkdir -p out
