@@ -16,6 +16,7 @@ A curated collection of undergraduate Computer Engineering implementations from 
 | **Computer Networks** | [`computer-networks/shannon-capacity-tcp/`](computer-networks/shannon-capacity-tcp/) | C (POSIX TCP sockets) | Client/server application computing Shannon channel capacity $C = B \log_2(1 + \text{SNR})$ and selecting the highest-capacity channel |
 | **Data Structures** | [`data-structures/`](data-structures/) | C | Doubly-linked queue max-step selector (`queue_max.c`), level-order BST with balance factors (`bst.c`), and prefix-search phonebook BST (`phonebook_bst.c`) |
 | **AI Engineering** | [`ai-engineering/rag-prompt-validation/`](ai-engineering/rag-prompt-validation/) | Python | Deterministic prompt-engineering & guardrail ablation (`V0` → `V3`) measuring JSON validity, citation grounding, abstention, and prompt-injection defense |
+| **Data Analysis** | [`data-analysis/credit-card-default/`](data-analysis/credit-card-default/) | Python (`pandas`, `scikit-learn`, `imblearn`) | UCI Credit Card Default cleaning, SMOTE balancing, baseline classifiers, and demographic/payment EDA scripts (COM2502 Group 9) |
 | **Java / Signal Display** | [`java/phonocardiogram-viewer/`](java/phonocardiogram-viewer/) | Java Swing (`javax.sound.sampled`) | Desktop WAV waveform and BPM visualizer for heart-sound recordings (`PhonoApp.java`) |
 
 ## Quick Build & Run Examples
