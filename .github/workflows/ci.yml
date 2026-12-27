@@ -1,0 +1,52 @@
+name: Build & Verify Coursework
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compile C programs
+        run: |
+          mkdir -p build
+          gcc -Wall -O2 operating-systems/pthread-semaphore-league/league_stats_pthreads.c -pthread -o build/league_stats
+          gcc -Wall -O2 computer-networks/shannon-capacity-tcp/server.c -lm -o build/shannon_server
+          gcc -Wall -O2 computer-networks/shannon-capacity-tcp/client.c -o build/shannon_client
+          gcc -Wall -O2 data-structures/binary-search-tree/bst.c -o build/bst
+          gcc -Wall -O2 data-structures/binary-search-tree/phonebook_bst.c -o build/phonebook_bst
+          gcc -Wall -O2 data-structures/doubly-linked-queue/queue_max.c -o build/queue_max
+      - name: Compile Java source
+        run: |
+          mkdir -p out
+          javac -d out java/phonocardiogram-viewer/PhonoApp.java
+      - name: Syntax-check all Python files and run deterministic checks
+        run: |
+          python -m compileall -q .
+          python -c "
+          import sys
+          sys.path.insert(0, 'algorithms')
+          from longest_palindromic_subsequence import palindrom_bulma
+          from kth_smallest_two_sorted_arrays import element_bulma
+          from count_inversions_mergesort import terslik_sayma
+          assert element_bulma([2, 5, 8], [1, 4, 9], 4) == 5
+          assert terslik_sayma([2, 4, 1, 3, 5]) == 3
+          sys.path.insert(0, 'compilers/shift-reduce-parser')
+          from shift_reduce_parser import ShiftReduceParser
+          p = ShiftReduceParser()
+          assert p.parse(p.tokenize('id + id * id') + ['$']) is True
+          assert p.parse(p.tokenize('id + * id') + ['$']) is False
+          print('Algorithm and parser checks PASSED')
+          "
+          python ai-engineering/rag-prompt-validation/rag_validation_experiment.py

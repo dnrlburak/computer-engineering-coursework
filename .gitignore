@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+out/
+*.class
+*.o
+*.exe
+*.out
+Hafta6_Prompt_Log.json
+Hafta6_Skorlar.csv
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
